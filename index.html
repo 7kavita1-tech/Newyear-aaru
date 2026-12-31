@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Aaru! — Yours, Adi</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Clean, Readable Google Fonts: Quicksand (headings) & Poppins (body, buttons, letter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#fff0f5',
+            cream: '#fffaf5',
+            rosegold: '#d48996',
+            rosegoldDark: '#b86878',
+            plum: '#4a2c38',
+            plumSoft: '#734b5a',
+          },
+          fontFamily: {
+            heading: ['"Quicksand"', '"Apple Color Emoji"', '"Segoe UI Emoji"', 'sans-serif'],
+            sans: ['"Poppins"', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Noto Color Emoji"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================
+       SOFT LIGHT ROMANTIC PASTEL THEME
+       ===================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      color: #4a2c38;
+      background: linear-gradient(135deg, #fff0f5 0%, #fffaf5 45%, #ffe6ee 80%, #ffedf2 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 16s ease infinite;
+      overflow-x: hidden;
+      overflow-y: auto;
+      transition: background 1.2s ease, color 0.8s ease;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Quicksand', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    body.finale-mode {
+      background: linear-gradient(180deg, #241320 0%, #3d2134 38%, #6d3d52 72%, #b86878 100%);
+      background-size: 200% 200%;
+      color: #fff8f5;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Crisp iPhone-style (Apple) inline emoji image; all 💗 hearts are rendered from Apple emoji artwork. */
+    img.apple-emoji {
+      width: 1.18em;
+      height: 1.18em;
+      vertical-align: -0.2em;
+      display: inline-block;
+      pointer-events: none;
+      margin: 0 0.06em;
+    }
+
+    /* Full-Screen Ambient Canvas (Petals, Flowers, Hearts, Stars, Fireworks) */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    body.finale-mode #ambient-canvas {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* Frosted Glass Cards */
+    .glass-card {
+      background: rgba(255, 250, 245, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(212, 137, 150, 0.42);
+      box-shadow: 0 20px 50px rgba(74, 44, 56, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .glass-card-dark {
+      background: rgba(36, 19, 32, 0.56);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 224, 232, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Smooth Page Transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-section.active {
+      display: flex;
+    }
+    .page-section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Romantic Buttons */
+    .btn-romantic {
+      background: linear-gradient(135deg, #d48996 0%, #b86878 100%);
+      color: #fffaf5 !important;
+      box-shadow: 0 10px 24px rgba(184, 104, 120, 0.38);
+      transition: all 0.25s ease;
+    }
+    .btn-romantic:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(184, 104, 120, 0.5);
+      filter: brightness(1.04);
+    }
+    .btn-romantic:active {
+      transform: scale(0.96);
+    }
+
+    /* Hardcoded Month Pill Buttons */
+    .month-btn {
+      background: rgba(255, 255, 255, 0.94);
+      color: #4a2c38;
+      border: 1.5px solid rgba(212, 137, 150, 0.4);
+      border-radius: 9999px;
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(74, 44, 56, 0.05);
+      transition: all 0.22s ease;
+      width: 100%;
+    }
+    .month-btn:hover {
+      background: #fff0f5;
+      border-color: #b86878;
+      transform: translateY(-1px);
+    }
+    .month-btn:active {
+      transform: scale(0.95);
+    }
+    .month-btn.correct {
+      background: linear-gradient(135deg, #d48996 0%, #b86878 100%);
+      color: #fffaf5;
+      border-color: #b86878;
+      box-shadow: 0 8px 20px rgba(184, 104, 120, 0.4);
+    }
+
+    /* Gentle Shake */
+    .shake {
+      animation: shakeAnim 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes shakeAnim {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    /* Polaroid Cards (Page 2) */
+    .polaroid {
+      background: #fffdfb;
+      padding: 12px 12px 20px 12px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(74, 44, 56, 0.1);
+      border: 1px solid rgba(212, 137, 150, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.025) !important;
+      box-shadow: 0 20px 38px rgba(212, 137, 150, 0.28);
+      z-index: 10;
+    }
+
+    /* 3D Flip Cards (Page 3) */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      height: 175px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border: 1.5px solid rgba(212, 137, 150, 0.42);
+      box-shadow: 0 10px 26px rgba(74, 44, 56, 0.08);
+    }
+    .flip-card-front {
+      background: linear-gradient(145deg, #fff5f8 0%, #ffe6ee 100%);
+    }
+    .flip-card-back {
+      background: linear-gradient(145deg, #b86878 0%, #d48996 100%);
+      color: #fffaf5;
+      transform: rotateY(180deg);
+    }
+
+    /* Handmade Cream Paper Letter (Page 4) */
+    .paper-letter {
+      background-color: #fffaf5;
+      background-image:
+        repeating-linear-gradient(
+          transparent,
+          transparent 31px,
+          rgba(212, 137, 150, 0.16) 32px
+        );
+      border: 2px solid rgba(212, 137, 150, 0.5);
+      box-shadow: 0 18px 46px rgba(74, 44, 56, 0.12), inset 0 0 42px rgba(255, 224, 232, 0.35);
+    }
+
+    /* Heartbeat Pulse */
+    .pulse-heart {
+      animation: heartBeat 1.45s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    /* Burst Particles on Click */
+    .burst-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 22px;
+      animation: burstFly 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Finale Title Glow */
+    .glow-title {
+      text-shadow: 0 0 22px rgba(255, 214, 224, 0.85), 0 0 45px rgba(244, 185, 124, 0.65);
+    }
+
+    #toast-msg {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rosegold/30 selection:text-plum">
+
+  <!-- Full-Screen Ambient Canvas: Flowers, Hearts, Stars & Page 7 Fireworks -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Custom BG Audio (place your MP3 at audio/bg-music.mp3) -->
+  <audio id="bg-audio" src="audio/bg-music.mp3" loop preload="none"></audio>
+
+  <!-- Subtle Top Progress Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2 pointer-events-none">
+    <div class="max-w-3xl mx-auto flex items-center gap-3 pointer-events-auto">
+      <div class="glass-card rounded-full px-3.5 py-1.5 flex items-center gap-2 text-xs font-bold tracking-wide text-plum shadow-sm">
+        <span class="pulse-heart text-sm">🌸</span>
+        <span id="step-label">1 / 7</span>
+      </div>
+      <div class="flex-1 h-2 bg-white/70 rounded-full overflow-hidden border border-rosegold/35 shadow-inner">
+        <div id="progress-fill" class="h-full rounded-full transition-all duration-700 ease-out" style="width: 14.28%; background: linear-gradient(90deg, #ffb3c6, #d48996, #f4b97c);"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Message Box -->
+  <div id="toast-msg" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-[-10px] px-5 py-3 rounded-2xl glass-card text-sm sm:text-base font-semibold text-plum shadow-xl text-center max-w-[90vw]">
+    Message
+  </div>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 pt-20 pb-28">
+
+    <!-- ===================================================
+         PAGE 1: SECRET ENTRY (12 HARDCODED MONTH BUTTONS)
+         =================================================== -->
+    <section id="page-1" class="page-section active visible w-full max-w-xl flex-col items-center">
+      <div class="glass-card w-full rounded-[2rem] p-6 sm:p-9 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blush border border-rosegold/40 shadow-inner mb-4">
+          <span class="text-3xl pulse-heart">💝</span>
+        </div>
+
+        <h1 class="font-heading text-3xl sm:text-4xl font-bold text-rosegoldDark leading-snug mb-2">
+          Hey Aaru... ek chhota sa surprise hai tumhare liye
+        </h1>
+        <p class="text-plumSoft font-medium text-sm sm:text-base mb-6">
+          Andar jaane se pehle ek chhota sa test 😉
+        </p>
+
+        <div class="bg-white/75 rounded-2xl p-4 sm:p-6 border border-rosegold/30 mb-4">
+          <p class="font-semibold text-plum text-base sm:text-lg mb-4">
+            Hum pehli baar kis mahine mile the?
+            <span class="block text-xs sm:text-sm font-normal text-plumSoft mt-1">(When did we meet for the 1st time?)</span>
+          </p>
+
+          <!-- HARDCODED 12 MONTH PILL BUTTONS: Can never disappear -->
+          <div id="months-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <button type="button" class="month-btn" data-month="January" onclick="handleMonthSelect('January', this)">January</button>
+            <button type="button" class="month-btn" data-month="February" onclick="handleMonthSelect('February', this)">February</button>
+            <button type="button" class="month-btn" data-month="March" onclick="handleMonthSelect('March', this)">March</button>
+            <button type="button" class="month-btn" data-month="April" onclick="handleMonthSelect('April', this)">April</button>
+            <button type="button" class="month-btn" data-month="May" onclick="handleMonthSelect('May', this)">May</button>
+            <button type="button" class="month-btn" data-month="June" onclick="handleMonthSelect('June', this)">June</button>
+            <button type="button" class="month-btn" data-month="July" onclick="handleMonthSelect('July', this)">July</button>
+            <button type="button" class="month-btn" data-month="August" onclick="handleMonthSelect('August', this)">August</button>
+            <button type="button" class="month-btn" data-month="September" onclick="handleMonthSelect('September', this)">September</button>
+            <button type="button" class="month-btn" data-month="October" onclick="handleMonthSelect('October', this)">October</button>
+            <button type="button" class="month-btn" data-month="November" onclick="handleMonthSelect('November', this)">November</button>
+            <button type="button" class="month-btn" data-month="December" onclick="handleMonthSelect('December', this)">December</button>
+          </div>
+        </div>
+
+        <p id="lock-feedback" class="min-h-[24px] text-sm font-semibold text-rosegoldDark transition-all"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PAGE 2: OUR MOMENTS & VIBES (POLAROID STORY CARDS)
+         =================================================== -->
+    <section id="page-2" class="page-section w-full max-w-5xl flex-col items-center">
+      <div class="text-center mb-8 px-2">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-rosegoldDark mb-2">
+          Humari Chhoti-Chhoti Yaadein ✨
+        </h2>
+        <p class="text-plumSoft font-medium text-sm sm:text-base">
+          Photos kam hain, par ehsaas hazaron hain…
+        </p>
+      </div>
+
+      <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 w-full mb-10"></div>
+
+      <button type="button" onclick="goToPage(3, event)" class="btn-romantic rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold tracking-wide cursor-pointer">
+        Aage dekho →
+      </button>
+    </section>
+
+    <!-- ===================================================
+         PAGE 3: WHY YOU'RE SPECIAL (6 3D FLIP CARDS)
+         =================================================== -->
+    <section id="page-3" class="page-section w-full max-w-4xl flex-col items-center">
+      <div class="text-center mb-8">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-rosegoldDark mb-2">
+          Aaru, Tum Itni Special Kyun Ho? 💕
+        </h2>
+        <p class="text-plumSoft font-medium text-sm sm:text-base">
+          Har card par tap karke dekho…
+        </p>
+      </div>
+
+      <div id="flip-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full mb-10"></div>
+
+      <button type="button" onclick="goToPage(4, event)" class="btn-romantic rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold tracking-wide cursor-pointer">
+        Ek chhota sa letter tumhare liye →
+      </button>
+    </section>
+
+    <!-- ===================================================
+         PAGE 4: HEARTFELT LETTER FROM ADI (TYPEWRITER)
+         =================================================== -->
+    <section id="page-4" class="page-section w-full max-w-2xl flex-col items-center">
+      <div class="paper-letter relative w-full rounded-[1.8rem] p-6 sm:p-10 mb-8 overflow-hidden">
+        <!-- Corner Floral Accents -->
+        <span class="absolute top-3 left-3 text-2xl opacity-80 select-none">🌸</span>
+        <span class="absolute bottom-3 left-3 text-2xl opacity-80 select-none">🌺</span>
+        <span class="absolute bottom-3 right-3 text-2xl opacity-80 select-none">🌸</span>
+
+        <!-- Wax-Seal Heart -->
+        <div class="absolute top-5 right-5 w-11 h-11 rounded-full bg-gradient-to-br from-[#d48996] to-[#9d4f59] flex items-center justify-center shadow-lg border-2 border-[#f2c6cc]/70 rotate-12">
+          <span class="text-white text-base">💗</span>
+        </div>
+
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold text-rosegoldDark mb-5 pl-6 pr-12">
+          Dear Aarohi (Aaru),
+        </h2>
+
+        <div id="letter-body" class="text-[15px] sm:text-base text-plum leading-[32px] min-h-[250px] whitespace-pre-line font-medium"></div>
+
+        <div id="letter-signature" class="mt-6 text-right opacity-0 transition-opacity duration-700">
+          <p class="font-heading text-2xl sm:text-3xl font-bold text-rosegoldDark">Yours, Adi 💗</p>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button type="button" id="skip-typewriter-btn" onclick="skipTypewriter()" class="text-xs font-semibold text-rosegoldDark underline underline-offset-4 hover:text-plum transition cursor-pointer">
+            Skip typing
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="goToPage(5, event)" class="btn-romantic rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold tracking-wide cursor-pointer">
+        Ek chhota sa sawal →
+      </button>
+    </section>
+
+    <!-- ===================================================
+         PAGE 5: CUTE MANANA PAGE
+         =================================================== -->
+    <section id="page-5" class="page-section w-full max-w-xl flex-col items-center">
+      <div class="glass-card w-full rounded-[2rem] p-7 sm:p-10 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-rosegoldDark font-bold mb-2">Ek minute ruko…</p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-plum mb-6 leading-snug">
+          Kya yaar Aaru betu, abhi bhi gussa ho? 🥺
+        </h2>
+
+        <div id="p5-options" class="flex flex-col sm:flex-row gap-3.5 justify-center">
+          <button type="button" onclick="handleGussa(true, event)" class="px-6 py-3.5 rounded-full bg-white/95 border border-rosegold/45 text-plum font-semibold text-sm sm:text-base hover:bg-blush shadow-sm transition cursor-pointer">
+            Haan, bahut gussa hoon 😤
+          </button>
+          <button type="button" onclick="handleGussa(false, event)" class="btn-romantic px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base cursor-pointer">
+            Nahi baba, kyun gussa rahungi? 😊
+          </button>
+        </div>
+
+        <div id="p5-response" class="hidden mt-6 p-6 rounded-2xl bg-blush/90 border border-rosegold/40 shadow-inner">
+          <div id="p5-emoji" class="text-4xl mb-3 pulse-heart">💕</div>
+          <p id="p5-text" class="text-plum font-medium text-sm sm:text-base leading-relaxed mb-5"></p>
+          <button type="button" id="p5-next-btn" onclick="goToPage(6, event)" class="btn-romantic rounded-full px-7 py-3 text-sm sm:text-base font-semibold cursor-pointer">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PAGE 6: "DO YOU LOVE ME?"
+         =================================================== -->
+    <section id="page-6" class="page-section w-full max-w-xl flex-col items-center">
+      <div class="glass-card w-full rounded-[2rem] p-7 sm:p-10 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-rosegoldDark font-bold mb-2">Sach sach batana, Aaru…</p>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-rosegoldDark mb-7">
+          Do you love me? 💗
+        </h2>
+
+        <div id="p6-buttons" class="flex flex-wrap items-center justify-center gap-3.5 mb-5">
+          <button type="button" id="btn-ofc" onclick="handleLoveAnswer('ofc', event)" class="btn-romantic rounded-full px-7 py-3.5 font-semibold text-sm sm:text-base cursor-pointertransition-all duration-300">
+            Ofc 💗
+          </button>
+          <button type="button" id="btn-maybe" onclick="handleLoveAnswer('maybe', event)" class="rounded-full px-6 py-3.5 bg-white/95 border border-rosegold/40 text-plum font-semibold text-sm sm:text-base hover:bg-blush shadow-sm transition-all duration-300 cursor-pointer">
+            Maybe yes 🙈
+          </button>
+          <button type="button" id="btn-little" onclick="handleLoveAnswer('little', event)" class="rounded-full px-6 py-3.5 bg-white/90 border border-rosegold/35 text-plumSoft font-semibold text-sm sm:text-base hover:bg-blush shadow-sm transition-all duration-300 cursor-pointer">
+            Little little 🤏
+          </button>
+        </div>
+
+        <div id="p6-response" class="hidden mt-5 p-6 rounded-2xl bg-blush/95 border border-rosegold/45 shadow-inner">
+          <p id="p6-text" class="text-plum font-medium text-sm sm:text-base leading-relaxed mb-5"></p>
+          <button type="button" id="p6-action-btn" class="btn-romantic rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold cursor-pointer">
+            Last Surprise →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         PAGE 7: GRAND FINALE – HAPPY NEW YEAR 2027
+         =================================================== -->
+    <section id="page-7" class="page-section w-full max-w-2xl flex-col items-center text-center">
+      <div class="glass-card-dark w-full rounded-[2rem] p-7 sm:p-11 border border-white/25">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-widest uppercase text-[#ffe8d6] mb-5">
+          🌸✨ 2027 Begins With You ✨🌸
+        </div>
+
+        <h2 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-[#fff5f0] glow-title leading-tight mb-4">
+          Happy New Year 2027, Aaru! 🎆
+        </h2>
+
+        <p class="text-[#ffe6ec] text-sm sm:text-base font-medium max-w-md mx-auto leading-relaxed mb-8">
+          Naya saal, nayi shuruat, par pyar wahi purana aur usse bhi zyada. Tum hamesha aise hi muskurati rehna!
+        </p>
+
+        <button type="button" onclick="launchGrandVolley()" class="rounded-full px-8 py-4 bg-gradient-to-r from-[#ffccd5] via-[#f4b97c] to-[#ffccd5] text-[#4a2c38] font-bold text-sm sm:text-base shadow-[0_0_32px_rgba(255,204,213,0.6)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+          Launch Fireworks! 🎇
+        </button>
+
+        <p class="text-xs text-[#ffdce5]/85 mt-4 font-medium">
+          (Tap anywhere on the sky to launch extra fireworks ✨)
+        </p>
+
+        <div class="mt-8 pt-6 border-t border-white/20">
+          <p class="font-heading text-lg sm:text-xl font-semibold text-[#ffe8d6]">
+            Made with love, only for Aarohi Singh (Aaru) • Yours, Adi
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Back Button -->
+  <button type="button" id="back-btn" onclick="goBack()" class="hidden fixed bottom-4 left-4 z-40 glass-card rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-plum shadow-lg hover:bg-white transition flex items-center gap-1.5 cursor-pointer">
+    <span>←</span>
+    <span>Back</span>
+  </button>
+
+  <!-- Floating Play/Pause Music & Fireworks SFX Pill -->
+  <div class="fixed bottom-4 right-4 z-40 glass-card rounded-full px-3 py-2 flex items-center gap-2 shadow-lg border border-rosegold/45">
+    <button type="button" id="music-toggle-btn" onclick="toggleMusic()" class="w-9 h-9 rounded-full bg-blush border border-rosegold/40 flex items-center justify-center text-plum hover:bg-white transition cursor-pointer" title="Play / Pause Music">
+      <span id="music-icon" class="text-sm">▶️</span>
+    </button>
+    <div class="hidden sm:flex flex-col leading-tight pr-1">
+      <span class="text-[10px] uppercase tracking-wider text-rosegoldDark font-bold">Music</span>
+      <span id="music-status-label" class="text-[11px] font-semibold text-plum">Tap to play</span>
+    </div>
+    <button type="button" id="sfx-toggle-btn" onclick="toggleSfx()" class="w-9 h-9 rounded-full bg-white/90 border border-rosegold/35 flex items-center justify-center text-plum hover:bg-blush transition cursor-pointer" title="Toggle Fireworks SFX">
+      <span id="sfx-icon" class="text-sm">🎇</span>
+    </button>
+  </div>
+
+  <!-- ===================================================
+       APPLICATION JAVASCRIPT (SAFE & SELF-CONTAINED)
+       =================================================== -->
+  <script>
+    /* -----------------------------------------
+       STATE & CONSTANTS
+    ----------------------------------------- */
+    const TOTAL_PAGES = 7;
+    let currentPage = 1;
+    let typewriterTimer = null;
+    let littleCount = 0;
+
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicBoxTimer = null;
+    let isSfxEnabled = true;
+    let autoLaunchTimer = null;
+
+    const LETTER_TEXT =
+      "2026 khatam ho raha hai, aur agar main peeche mudkar dekhun toh meri har acchi yaad mein kahin na kahin tum zaroor ho.\n\n" +
+      "Thank you meri life mein aane ke liye, mujhe samajhne ke liye, aur itni khushiyan dene ke liye. January mein jo safar shuru hua tha, woh har din aur khoobsurat hota ja raha hai.\n\n" +
+      "Naye saal 2027 mein bas itna hi chahta hoon ki hum aise hi saath rahein—aur zyada hasein, aur zyada yaadein banayein, aur har mushkil mein ek dusre ka haath pakde rahein.\n\n" +
+      "Tum hamesha khush rehna, Aaru. Happy New Year in advance (and forever)!";
+
+    // Apni purani file se const POLAROIDS = [ ... ]; wala array yahan waise hi rehne dena.
+
+    const FLIP_REASONS = [
+      { emoji: '🌸', text: 'Tumhari simplicity aur woh pyara sa nature—jaise ho, bilkul perfect ho.' },
+      { emoji: '🌙', text: 'Tum bina bole meri baatein aur mera mood samajh leti ho.' },
+      { emoji: '💕', text: 'Tumhara care karna aur chhoti-chhoti baaton ka dhyan rakhna.' },
+      { emoji: '✨', text: 'Tumhare saath har boring cheez bhi special aur memorable lagti hai.' },
+      { emoji: '🎶', text: 'Jab tum Adi bolkar bulati ho, bas wahi mera favorite sound hai.' },
+      { emoji: '💗', text: 'Kyunki tum sirf Aarohi nahi… meri Aaru ho.' }
+    ];
+
+    /* -----------------------------------------
+       SAFE APPLE (iPHONE) EMOJI REPLACER
+    ----------------------------------------- */
+    const EMOJI_REGEX = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+
+    function emojiToCodepoint(emoji) {
+      const cps = [];
+      for (const ch of emoji) {
+        const cp = ch.codePointAt(0);
+        if (cp !== 0xfe0f) cps.push(cp.toString(16));
+      }
+      return cps.join('-');
+    }
+
+    function applyAppleEmojis(root) {
+      try {
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !EMOJI_REGEX.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode && node.parentNode.nodeName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+
+        nodes.forEach((textNode) => {
+          const text = textNode.nodeValue;
+          EMOJI_REGEX.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let last = 0;
+          let m;
+          while ((m = EMOJI_REGEX.exec(text)) !== null) {
+            if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const emoji = m[0];
+            const cp = emojiToCodepoint(emoji);
+            const img = document.createElement('img');
+            img.src = `https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/${cp}.png`;
+            img.alt = emoji;
+            img.className = 'apple-emoji';
+            img.loading = 'lazy';
+            img.onerror = function () { this.replaceWith(document.createTextNode(emoji)); };
+            frag.appendChild(img);
+            last = m.index + emoji.length;
+          }
+          if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+      } catch (err) {
+        // Gracefully keep native emojis if anything fails
+      }
+    }
+
+    function setTextWithAppleEmojis(el, text) {
+      if (!el) return;
+      el.textContent = text;
+      applyAppleEmojis(el);
+    }
+
+    /* -----------------------------------------
+       DYNAMIC CARDS INIT (PAGE 2 & PAGE 3)
+    ----------------------------------------- */
+    function initPolaroids() {
+      try {
+        const grid = document.getElementById('polaroid-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        POLAROIDS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'polaroid flex flex-col';
+          card.style.transform = `rotate(${item.rotate})`;
+
+          const frame = document.createElement('div');
+          frame.className = 'relative w-full aspect-square rounded-xl overflow-hidden bg-blush border border-rosegold/25 mb-3.5';
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.title;
+          img.className = 'w-full h-full object-cover';
+          img.onerror = function () {
+            frame.innerHTML = item.svgFallback;
+            applyAppleEmojis(frame);
+          };
+          frame.appendChild(img);
+
+          const title = document.createElement('h3');
+          title.className = 'font-heading text-lg font-bold text-rosegoldDark text-center mb-1';
+          title.textContent = item.title;
+
+          const cap = document.createElement('p');
+          cap.className = 'text-xs sm:text-sm text-plumSoft font-medium text-center leading-relaxed px-1';
+          cap.textContent = item.caption;
+
+          card.appendChild(frame);
+          card.appendChild(title);
+          card.appendChild(cap);
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.warn('Polaroids init error:', err);
+      }
+    }
+
+    function initFlipCards() {
+      try {
+        const grid = document.getElementById('flip-cards-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        FLIP_REASONS.forEach((r, idx) => {
+          const card = document.createElement('div');
+          card.className = 'flip-card';
+          card.onclick = () => {
+            card.classList.toggle('flipped');
+            playMusicBoxNote(440 + idx * 55, 0.045);
+          };
+
+          card.innerHTML = `
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="text-4xl mb-2">${r.emoji}</span>
+                <p class="font-heading text-base font-bold text-rosegoldDark">Reason #${idx + 1}</p>
+                <p class="text-[11px] font-medium text-plumSoft mt-1">Tap to flip</p>
+              </div>
+              <div class="flip-card-back">
+                <p class="text-sm font-medium leading-relaxed">${r.text}</p>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.warn('Flip cards init error:', err);
+      }
+    }
+
+    /* -----------------------------------------
+       TOAST & BURST EFFECTS
+    ----------------------------------------- */
+    let toastTimeout = null;
+    function showToast(msg, duration = 2600) {
+      try {
+        const toast = document.getElementById('toast-msg');
+        if (!toast) return;
+        setTextWithAppleEmojis(toast, msg);
+        toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, duration);
+      } catch (e) {}
+    }
+
+    function spawnBurst(x, y, count = 18) {
+      try {
+        const items = ['🌸', '💗', '💕', '🌺', '✨', '💖'];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-item';
+          el.textContent = items[Math.floor(Math.random() * items.length)];
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 65 + Math.random() * 140;
+          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--dy', `${Math.sin(angle) * dist - 40}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 190}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1400);
+        }
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------
+       NAVIGATION
+    ----------------------------------------- */
+    function goToPage(pageNum, event) {
+      if (pageNum < 1 || pageNum > TOTAL_PAGES) return;
+      if (event && event.clientX) spawnBurst(event.clientX, event.clientY, 10);
+
+      const prevEl = document.getElementById(`page-${currentPage}`);
+      const nextEl = document.getElementById(`page-${pageNum}`);
+      if (!prevEl || !nextEl) return;
+
+      prevEl.classList.remove('visible');
+      setTimeout(() => {
+        prevEl.classList.remove('active');
+        currentPage = pageNum;
+        nextEl.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        requestAnimationFrame(() => nextEl.classList.add('visible'));
+        updateChrome();
+
+        if (pageNum === 4) startTypewriter();
+        if (pageNum === 7) {
+          document.body.classList.add('finale-mode');
+          startAutoFireworks();
+          launchGrandVolley();
+        } else {
+          document.body.classList.remove('finale-mode');
+          stopAutoFireworks();
+        }
+      }, 260);
+    }
+
+    function goBack() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    function updateChrome() {
+      const label = document.getElementById('step-label');
+      const fill = document.getElementById('progress-fill');
+      const backBtn = document.getElementById('back-btn');
+      if (label) label.textContent = `${currentPage} / ${TOTAL_PAGES}`;
+      if (fill) fill.style.width = `${(currentPage / TOTAL_PAGES) * 100}%`;
+      if (backBtn) {
+        if (currentPage > 1) backBtn.classList.remove('hidden');
+        else backBtn.classList.add('hidden');
+      }
+    }
+
+    /* -----------------------------------------
+       PAGE 1: MONTH CHECK
+    ----------------------------------------- */
+    function handleMonthSelect(month, btn) {
+      try {
+        initAudioContext();
+        const feedback = document.getElementById('lock-feedback');
+        if (month === 'January') {
+          if (btn) btn.classList.add('correct');
+          setTextWithAppleEmojis(feedback, 'Yayy! Yaad hai tumhe 💗 Chalo aage badhte hain…');
+          showToast('Yayy! Yaad hai tumhe 💗 Chalo aage badhte hain…', 2000);
+          if (btn) {
+            const rect = btn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+          }
+          startMusic();
+          setTimeout(() => goToPage(2), 1100);
+        } else {
+          const card = document.querySelector('#page-1 .glass-card');
+          if (card) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+          }
+          setTextWithAppleEmojis(feedback, 'Oho Aaru! Itni jaldi bhool gayi? Dobara try karo na 🥺');
+          showToast('Oho Aaru! Itni jaldi bhool gayi? Dobara try karo na 🥺', 2400);
+        }
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------
+       PAGE 4: TYPEWRITER
+    ----------------------------------------- */
+    function startTypewriter() {
+      clearInterval(typewriterTimer);
+      const bodyEl = document.getElementById('letter-body');
+      const sigEl = document.getElementById('letter-signature');
+      const skipBtn = document.getElementById('skip-typewriter-btn');
+      if (!bodyEl || !sigEl || !skipBtn) return;
+
+      bodyEl.textContent = '';
+      sigEl.classList.remove('opacity-100');
+      sigEl.classList.add('opacity-0');
+      skipBtn.classList.remove('hidden');
+
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        if (i < LETTER_TEXT.length) {
+          bodyEl.textContent += LETTER_TEXT.charAt(i);
+          i++;
+        } else {
+          finishTypewriter();
+        }
+      }, 28);
+    }
+
+    function skipTypewriter() {
+      clearInterval(typewriterTimer);
+      const bodyEl = document.getElementById('letter-body');
+      if (bodyEl) bodyEl.textContent = LETTER_TEXT;
+      finishTypewriter();
+    }
+
+    function finishTypewriter() {
+      clearInterval(typewriterTimer);
+      const sigEl = document.getElementById('letter-signature');
+      const skipBtn = document.getElementById('skip-typewriter-btn');
+      if (sigEl) {
+        sigEl.classList.remove('opacity-0');
+        sigEl.classList.add('opacity-100');
+        applyAppleEmojis(sigEl);
+      }
+      if (skipBtn) skipBtn.classList.add('hidden');
+    }
+
+    /* -----------------------------------------
+       PAGE 5: CUTE MANANA
+    ----------------------------------------- */
+    function handleGussa(isAngry, event) {
+      if (event) spawnBurst(event.clientX, event.clientY, 12);
+      const box = document.getElementById('p5-response');
+      const emoji = document.getElementById('p5-emoji');
+      const text = document.getElementById('p5-text');
+      const nextBtn = document.getElementById('p5-next-btn');
+      if (!box) return;
+
+      box.classList.remove('hidden');
+      if (isAngry) {
+        setTextWithAppleEmojis(emoji, '🥺💕');
+        setTextWithAppleEmojis(text, 'Acha baba sorry na meri betu! Kan pakad ke sorry… ek chhota sa hug lelo aur smile kar do na 💕');
+        setTextWithAppleEmojis(nextBtn, 'Chalo maaf kiya →');
+      } else {
+        setTextWithAppleEmojis(emoji, '🥰✨');
+        setTextWithAppleEmojis(text, 'Mujhe pata tha meri Aaru sabse sweet hai! Ab ek aur sawal…');
+        setTextWithAppleEmojis(nextBtn, 'Next →');
+      }
+      playMusicBoxNote(523.25, 0.045);
+    }
+
+    /* -----------------------------------------
+       PAGE 6: DO YOU LOVE ME?
+    ----------------------------------------- */
+    function handleLoveAnswer(choice, event) {
+      const box = document.getElementById('p6-response');
+      const text = document.getElementById('p6-text');
+      const actionBtn = document.getElementById('p6-action-btn');
+      const btnOfc = document.getElementById('btn-ofc');
+      const btnLittle = document.getElementById('btn-little');
+      if (!box) return;
+
+      box.classList.remove('hidden');
+
+      if (choice === 'ofc') {
+        const x = event ? event.clientX : window.innerWidth / 2;
+        const y = event ? event.clientY : window.innerHeight / 2;
+        spawnBurst(x, y, 32);
+        setTimeout(() => spawnBurst(window.innerWidth * 0.28, window.innerHeight * 0.45, 20), 200);
+        setTimeout(() => spawnBurst(window.innerWidth * 0.72, window.innerHeight * 0.45, 20), 340);
+        playMusicBoxNote(659.25, 0.06);
+        setTextWithAppleEmojis(text, 'Aww, I knew it! Main bhi tumse bahut zyada pyar karta hoon, Aaru! — Yours, Adi 💗');
+        setTextWithAppleEmojis(actionBtn, 'Last Surprise →');
+        actionBtn.onclick = (e) => goToPage(7, e);
+      } else if (choice === 'maybe') {
+        setTextWithAppleEmojis(text, 'Maybe kya hota hai madam? Seedha-seedha Ofc bolo na, sharm
